@@ -7,7 +7,11 @@
     var nav = document.querySelector('.stickyProjectTitle');
     if (!hero || !nav) return;
 
-    var headings = Array.prototype.slice.call(document.querySelectorAll('h3.secTitle'));
+    // Only numbered section titles (00, 01, …) belong in the TOC. Intro blocks
+    // such as 概述 / 关键部分 (Outcome lead / Featured Outputs) have no secNum
+    // and are deliberately excluded.
+    var headings = Array.prototype.slice.call(document.querySelectorAll('h3.secTitle'))
+        .filter(function (h) { return !!h.querySelector('.secNum'); });
     if (!headings.length) return;
 
     var zh = document.documentElement.lang === 'zh';
